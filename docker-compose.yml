@@ -1,0 +1,21 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - '3000:3000'
+    env_file:
+      - .env.prod
+
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:8.8-alpine
+    container_name: redis_cache
+    restart: always
+    ports:
+      - '6389:6379'
+    env_file:
+      - .env.prod
